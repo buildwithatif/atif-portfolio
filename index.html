@@ -1,30 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Atif.</title>
 
   <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+    name="description"
+    content="Portfolio of Atif. Exploring problems across technology, business, research and product building."
+  />
 
-  <title>Atif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
-
     :root {
-      --bg: #090909;
-      --surface: #101010;
-      --border: #242424;
-      --text: #f2f1ec;
-      --muted: #8c8c87;
-      --soft: #151515;
+      --bg: #090a0c;
+      --surface: #101114;
+      --surface-soft: #0d0e10;
+      --text: #f1eee8;
+      --muted: #98948d;
+      --dim: #5f5d59;
+      --line: #222328;
+      --line-light: #2b2d32;
+      --accent: #e9e5dc;
+
+      --max-width: 1380px;
+      --side-padding: 5rem;
     }
-
-
-    /* ================================
-       RESET
-    ================================= */
 
     * {
       margin: 0;
@@ -39,14 +48,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-      -webkit-font-smoothing: antialiased;
+      font-family: "Manrope", sans-serif;
       overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--text);
+      color: var(--bg);
     }
 
     a {
@@ -54,52 +62,44 @@
       text-decoration: none;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-
-    /* ================================
-       LAYOUT
-    ================================= */
-
-    .container {
-      width: min(1240px, calc(100% - 48px));
+    .page {
+      max-width: var(--max-width);
       margin: 0 auto;
+      padding: 0 var(--side-padding);
     }
 
-
-    /* ================================
+    /* =========================
        NAVIGATION
-    ================================= */
+    ========================= */
 
-    nav {
-      height: 88px;
-
+    .nav {
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 10, 12, 0.94);
+      backdrop-filter: blur(12px);
     }
 
     .logo {
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.5px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.05em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
-
-      font-size: 13px;
-      color: var(--muted);
+      gap: 2.25rem;
     }
 
     .nav-links a {
+      color: var(--muted);
+      font-size: 0.82rem;
       transition: color 0.25s ease;
     }
 
@@ -107,1109 +107,1439 @@
       color: var(--text);
     }
 
-
-    /* ================================
+    /* =========================
        HERO
-    ================================= */
+    ========================= */
 
     .hero {
-      min-height: calc(100vh - 88px);
-
+      min-height: calc(100vh - 64px);
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-
-      align-items: end;
-
-      padding-top: 60px;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 5rem;
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
     .hero-content {
-      padding-bottom: 90px;
-      padding-right: 60px;
+      padding-bottom: 1rem;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.7px;
-      color: var(--muted);
-
-      margin-bottom: 28px;
+    .hero-name {
+      font-size: clamp(6rem, 11vw, 11rem);
+      line-height: 0.84;
+      letter-spacing: -0.09em;
+      font-weight: 800;
+      margin-bottom: 3rem;
     }
 
-    h1 {
-      font-size: clamp(82px, 11vw, 165px);
-
+    .hero-statement {
+      max-width: 620px;
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      line-height: 1.35;
+      letter-spacing: -0.035em;
       font-weight: 500;
-
-      letter-spacing: -0.085em;
-
-      line-height: 0.78;
-
-      margin-bottom: 48px;
+      margin-bottom: 2rem;
     }
 
     .hero-text {
-      max-width: 530px;
-
-      font-size: clamp(18px, 2vw, 24px);
-
-      line-height: 1.55;
-
+      max-width: 580px;
       color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
     }
 
-    .hero-scroll {
-      margin-top: 65px;
+    .hero-last-line {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 600;
+    }
 
-      display: flex;
-      align-items: center;
-      gap: 10px;
-
-      font-size: 11px;
+    .hero-footer {
+      margin-top: 5rem;
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--dim);
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+    }
 
-      color: var(--muted);
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+    }
+
+    .hero-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 65%,
+        var(--bg) 100%
+      );
+      pointer-events: none;
     }
 
     .hero-image {
-      height: min(78vh, 820px);
-
-      position: relative;
-
-      overflow: hidden;
-
-      background: var(--surface);
-    }
-
-    .hero-image::after {
-      content: "";
-
-      position: absolute;
-      inset: 0;
-
-      background:
-        linear-gradient(
-          to bottom,
-          transparent 65%,
-          var(--bg)
-        );
-    }
-
-    .hero-image img {
       width: 100%;
-      height: 100%;
-
+      height: min(72vh, 720px);
       object-fit: cover;
       object-position: center top;
-
-      filter: grayscale(10%);
+      display: block;
+      filter: saturate(0.85) contrast(1.05);
     }
 
-
-    /* ================================
-       GENERAL SECTIONS
-    ================================= */
+    /* =========================
+       GENERAL SECTION
+    ========================= */
 
     section {
-      padding: 145px 0;
-
-      border-top: 1px solid var(--border);
+      padding: 9rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .section-label {
-      font-size: 11px;
+    .section-top {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 3rem;
+      margin-bottom: 5rem;
+    }
 
+    .section-number {
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-
-      letter-spacing: 1.7px;
-
-      color: var(--muted);
-
-      margin-bottom: 30px;
+      padding-top: 0.65rem;
     }
 
-    .section-title {
-      font-size: clamp(46px, 6vw, 92px);
-
-      font-weight: 500;
-
-      line-height: 0.92;
-
+    .section-heading {
+      font-size: clamp(2.7rem, 5vw, 5.5rem);
+      line-height: 0.98;
       letter-spacing: -0.065em;
-
-      margin-bottom: 75px;
-    }
-
-
-    /* ================================
-       SELECTED WORK
-    ================================= */
-
-    .work-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .work-item {
-      display: grid;
-
-      grid-template-columns:
-        70px
-        1fr
-        170px;
-
-      gap: 30px;
-
-      padding: 48px 0;
-
-      border-bottom: 1px solid var(--border);
-
-      color: inherit;
-
-      transition:
-        padding 0.35s ease,
-        background 0.35s ease;
-    }
-
-    a.work-item:hover {
-      padding-left: 18px;
-    }
-
-    .work-number {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .work-main h3 {
-      font-size: clamp(30px, 4vw, 58px);
-
-      font-weight: 500;
-
-      letter-spacing: -0.055em;
-
-      margin-bottom: 15px;
-    }
-
-    .work-main p {
-      max-width: 620px;
-
-      font-size: 16px;
-
-      line-height: 1.65;
-
-      color: var(--muted);
-    }
-
-    .work-meta {
-      text-align: right;
-
-      font-size: 11px;
-
-      text-transform: uppercase;
-
-      letter-spacing: 1.2px;
-
-      color: var(--muted);
-    }
-
-
-    /* ================================
-       EXPERIENCE
-    ================================= */
-
-    .timeline {
-      border-top: 1px solid var(--border);
-    }
-
-    .timeline-item {
-      display: grid;
-
-      grid-template-columns:
-        220px
-        1fr;
-
-      gap: 70px;
-
-      padding: 48px 0;
-
-      border-bottom: 1px solid var(--border);
-    }
-
-    .timeline-meta {
-      color: var(--muted);
-
-      font-size: 13px;
-
-      line-height: 1.6;
-    }
-
-    .timeline-content h3 {
-      font-size: clamp(25px, 3vw, 38px);
-
-      font-weight: 500;
-
-      letter-spacing: -0.045em;
-
-      margin-bottom: 8px;
-    }
-
-    .timeline-role {
-      font-size: 14px;
-
-      color: var(--text);
-
-      margin-bottom: 18px;
-    }
-
-    .timeline-content p {
-      max-width: 730px;
-
-      font-size: 16px;
-
-      line-height: 1.7;
-
-      color: var(--muted);
-    }
-
-
-    /* ================================
-       EDUCATION
-    ================================= */
-
-    .education-degree {
-      font-size: 14px;
-
-      color: var(--text);
-
-      margin-bottom: 8px;
-    }
-
-
-    /* ================================
-       CURRENTLY EXPLORING
-    ================================= */
-
-    .exploring-content {
+      font-weight: 700;
       max-width: 900px;
     }
 
-    .exploring-intro {
-      font-size: clamp(28px, 4vw, 54px);
+    /* =========================
+       PROJECTS
+    ========================= */
 
-      font-weight: 500;
+    .projects {
+      display: flex;
+      flex-direction: column;
+    }
 
-      line-height: 1.12;
+    .project {
+      display: grid;
+      grid-template-columns: 90px 1.1fr 1.5fr;
+      gap: 2rem;
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--line);
+      transition: padding 0.35s ease;
+    }
 
-      letter-spacing: -0.05em;
+    .project:last-child {
+      border-bottom: 1px solid var(--line);
+    }
 
-      margin-bottom: 60px;
+    .project-clickable {
+      cursor: pointer;
+    }
+
+    .project-clickable:hover {
+      padding-left: 1rem;
+    }
+
+    .project-number {
+      font-family: "DM Mono", monospace;
+      color: var(--dim);
+      font-size: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .project-title {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      font-weight: 700;
+    }
+
+    .project-subtitle {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      max-width: 290px;
+    }
+
+    .project-content {
+      max-width: 680px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-content p:last-of-type {
+      margin-bottom: 1.75rem;
+    }
+
+    .project-tags {
+      font-family: "DM Mono", monospace;
+      color: var(--dim);
+      font-size: 0.68rem;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1.75rem;
+      font-family: "DM Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .project-link span {
+      transition: transform 0.25s ease;
+    }
+
+    .project-clickable:hover .project-link span {
+      transform: translateX(5px);
+    }
+
+    /* =========================
+       EXPERIENCE
+    ========================= */
+
+    .experience-list {
+      margin-left: 270px;
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-company {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .experience-period {
+      font-family: "DM Mono", monospace;
+      color: var(--dim);
+      font-size: 0.68rem;
+      margin-top: 0.65rem;
+      line-height: 1.7;
+    }
+
+    .experience-role {
+      font-size: 1.8rem;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .experience-description {
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    /* =========================
+       EDUCATION
+    ========================= */
+
+    .education-list {
+      margin-left: 270px;
+    }
+
+    .education {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .education:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .education-degree {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+    }
+
+    .education-school {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .education-year {
+      font-family: "DM Mono", monospace;
+      color: var(--dim);
+      font-size: 0.72rem;
+      padding-top: 0.4rem;
+    }
+
+    /* =========================
+       EXPLORING
+    ========================= */
+
+    .exploring-content {
+      margin-left: 270px;
+      max-width: 850px;
     }
 
     .exploring-list {
       display: flex;
       flex-wrap: wrap;
-
-      border-top: 1px solid var(--border);
+      gap: 0.8rem;
     }
 
     .exploring-item {
-      width: 50%;
-
-      padding: 25px 0;
-
-      border-bottom: 1px solid var(--border);
-
-      font-size: 16px;
-
-      color: var(--muted);
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line-light);
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: border-color 0.25s ease;
     }
 
+    .exploring-item:hover {
+      border-color: var(--muted);
+    }
 
-    /* ================================
+    .tools-line {
+      margin-top: 3rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .tools-line strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* =========================
+       LOOKING FOR
+    ========================= */
+
+    .looking-for-content {
+      margin-left: 270px;
+      max-width: 850px;
+    }
+
+    .looking-for-intro {
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      line-height: 1.5;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+      margin-bottom: 3rem;
+    }
+
+    .looking-for-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+    }
+
+    .looking-for-role {
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 1.1rem;
+      color: var(--muted);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .looking-for-role:hover {
+      color: var(--text);
+      padding-left: 0.7rem;
+    }
+
+    .looking-for-note {
+      color: var(--muted);
+      max-width: 720px;
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    /* =========================
        ABOUT
-    ================================= */
+    ========================= */
 
-    .about-grid {
-      display: grid;
-
-      grid-template-columns:
-        0.85fr
-        1.15fr;
-
-      gap: 100px;
+    .about-content {
+      margin-left: 270px;
+      max-width: 850px;
     }
 
-    .about-statement {
-      font-size: clamp(30px, 4vw, 56px);
-
-      line-height: 1.08;
-
-      letter-spacing: -0.055em;
-    }
-
-    .about-text {
-      font-size: 19px;
-
-      line-height: 1.75;
-
+    .about-content p {
+      font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+      line-height: 1.7;
+      letter-spacing: -0.02em;
       color: var(--muted);
+      margin-bottom: 2rem;
+    }
 
+    .about-content p:last-child {
+      color: var(--text);
       max-width: 680px;
     }
 
-    .about-text p + p {
-      margin-top: 25px;
-    }
-
-
-    /* ================================
+    /* =========================
        CONTACT
-    ================================= */
+    ========================= */
 
     .contact {
-      min-height: 70vh;
-
-      display: flex;
-
-      flex-direction: column;
-
-      justify-content: center;
+      padding-bottom: 7rem;
     }
 
-    .contact-title {
-      font-size: clamp(65px, 11vw, 170px);
+    .contact-heading {
+      font-size: clamp(4rem, 8vw, 8rem);
+      line-height: 0.85;
+      letter-spacing: -0.08em;
+      font-weight: 700;
+      margin-left: 270px;
+    }
 
-      font-weight: 500;
+    .contact-content {
+      margin-left: 270px;
+      margin-top: 3rem;
+      max-width: 700px;
+    }
 
-      letter-spacing: -0.09em;
-
-      line-height: 0.78;
-
-      margin-bottom: 65px;
+    .contact-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
     }
 
     .contact-links {
       display: flex;
-
       flex-wrap: wrap;
-
-      gap: 12px;
+      gap: 0.8rem;
     }
 
-    .contact-link {
-      padding: 14px 20px;
-
-      border: 1px solid var(--border);
-
-      font-size: 13px;
-
+    .contact-links a {
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line-light);
+      font-family: "DM Mono", monospace;
+      font-size: 0.7rem;
       color: var(--muted);
-
-      transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
+      letter-spacing: 0.04em;
+      transition: all 0.25s ease;
     }
 
-    .contact-link:hover {
-      background: var(--text);
-
+    .contact-links a:hover {
       color: var(--bg);
-
+      background: var(--text);
       border-color: var(--text);
     }
 
-
-    /* ================================
+    /* =========================
        FOOTER
-    ================================= */
+    ========================= */
 
     footer {
-      padding: 30px 0;
-
-      border-top: 1px solid var(--border);
-
+      padding: 2rem 0 3rem;
       display: flex;
-
       justify-content: space-between;
-
-      color: var(--muted);
-
-      font-size: 11px;
-
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-family: "DM Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-
-      letter-spacing: 1px;
     }
 
+    /* =========================
+       REVEAL ANIMATION
+    ========================= */
 
-    /* ================================
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================
        MOBILE
-    ================================= */
+    ========================= */
 
-    @media (max-width: 850px) {
-
-      .container {
-        width: min(100% - 32px, 1240px);
-      }
-
-      nav {
-        height: 70px;
-      }
-
-      .nav-links {
-        gap: 14px;
-
-        font-size: 11px;
+    @media (max-width: 950px) {
+      :root {
+        --side-padding: 2rem;
       }
 
       .hero {
-        min-height: auto;
-
         grid-template-columns: 1fr;
-
-        padding-top: 70px;
+        gap: 4rem;
+        padding-top: 4rem;
       }
 
-      .hero-content {
-        padding-right: 0;
-        padding-bottom: 70px;
+      .hero-image-wrap {
+        max-width: 100%;
       }
 
       .hero-image {
         height: 70vh;
       }
 
-      section {
-        padding: 100px 0;
+      .section-top {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
       }
 
-      .work-item {
-        grid-template-columns:
-          45px
-          1fr;
+      .experience-list,
+      .education-list,
+      .exploring-content,
+      .looking-for-content,
+      .about-content,
+      .contact-heading,
+      .contact-content {
+        margin-left: 0;
       }
 
-      .work-meta {
+      .project {
+        grid-template-columns: 70px 1fr;
+      }
+
+      .project-content {
+        grid-column: 2;
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --side-padding: 1.25rem;
+      }
+
+      .nav {
+        height: 58px;
+      }
+
+      .nav-links {
         display: none;
       }
 
-      .timeline-item {
-        grid-template-columns: 1fr;
-
-        gap: 15px;
+      .hero {
+        min-height: auto;
+        padding: 4rem 0 3rem;
       }
 
-      .about-grid {
-        grid-template-columns: 1fr;
-
-        gap: 50px;
+      .hero-name {
+        font-size: clamp(5.5rem, 25vw, 8rem);
+        margin-bottom: 2.5rem;
       }
 
-      .exploring-item {
-        width: 100%;
+      .hero-statement {
+        font-size: 1.35rem;
+      }
+
+      .hero-image {
+        height: 65vh;
+      }
+
+      section {
+        padding: 6rem 0;
+      }
+
+      .section-heading {
+        font-size: 3rem;
+      }
+
+      .project {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 2.75rem 0;
+      }
+
+      .project-content {
+        grid-column: auto;
+      }
+
+      .project-number {
+        margin-bottom: 0.5rem;
+      }
+
+      .project-title {
+        font-size: 2rem;
+      }
+
+      .project-clickable:hover {
+        padding-left: 0;
+      }
+
+      .education {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .contact-heading {
+        font-size: 4.5rem;
       }
 
       footer {
         flex-direction: column;
-
-        gap: 12px;
+        gap: 1rem;
       }
-
     }
-
-
-    @media (max-width: 520px) {
-
-      .nav-links a:nth-child(3),
-      .nav-links a:nth-child(4) {
-        display: none;
-      }
-
-      h1 {
-        font-size: 80px;
-      }
-
-    }
-
   </style>
 </head>
 
-
 <body>
 
-  <div class="container">
+  <div class="page">
 
+    <!-- NAVIGATION -->
 
-    <!-- ================================
-         NAVIGATION
-    ================================= -->
-
-    <nav>
-
-      <a href="#" class="logo">
-        Atif.
-      </a>
+    <nav class="nav">
+      <a href="#top" class="logo">Atif.</a>
 
       <div class="nav-links">
-
-        <a href="#work">
-          Work
-        </a>
-
-        <a href="#experience">
-          Experience
-        </a>
-
-        <a href="#education">
-          Education
-        </a>
-
-        <a href="#about">
-          About
-        </a>
-
-        <a href="#contact">
-          Contact
-        </a>
-
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#looking-for">Looking For</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
-
     </nav>
 
 
-    <!-- ================================
-         HERO
-    ================================= -->
+    <!-- HERO -->
 
-    <main class="hero">
+    <main id="top">
 
-      <div class="hero-content">
+      <section class="hero">
 
-        <div class="eyebrow">
-          Selected work & experience
+        <div class="hero-content">
+
+          <h1 class="hero-name">Atif.</h1>
+
+          <p class="hero-statement">
+            Engineering. Technology. Business.
+            Different worlds, same instinct:
+            understand the problem, find the signal,
+            and make something useful.
+          </p>
+
+          <p class="hero-text">
+            I've worked across software delivery, research and operations,
+            and spent my own time building products around problems
+            I kept running into.
+          </p>
+
+          <p class="hero-last-line">
+            I work best when the answer isn't obvious yet.
+          </p>
+
+          <div class="hero-footer">
+            ↓ Scroll to explore
+          </div>
+
         </div>
 
-        <h1>
-          Atif.
-        </h1>
 
-        <p class="hero-text">
-
-          I like getting into unfamiliar problems,
-          understanding how things work and turning
-          scattered information into something useful.
-
-        </p>
-
-        <div class="hero-scroll">
-          ↓ Scroll to explore
+        <div class="hero-image-wrap">
+          <img
+            src="atif.jpg"
+            alt="Atif"
+            class="hero-image"
+          />
         </div>
 
-      </div>
+      </section>
 
 
-      <div class="hero-image">
+      <!-- SELECTED WORK -->
 
-        <!-- Change atif.jpg if your file has another name -->
+      <section id="work">
 
-        <img
-          src="atif.jpg"
-          alt="Portrait of Atif"
-        >
+        <div class="section-top reveal">
 
-      </div>
+          <div class="section-number">
+            01 / Selected Work
+          </div>
+
+          <h2 class="section-heading">
+            Different problems.<br />
+            Different ways in.
+          </h2>
+
+        </div>
+
+
+        <div class="projects">
+
+
+          <!-- COSTIQ -->
+
+          <a
+            href="https://buildwithatif.github.io/costiq"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project project-clickable reveal"
+          >
+
+            <div class="project-number">
+              01
+            </div>
+
+            <div>
+              <h3 class="project-title">
+                CostIQ
+              </h3>
+
+              <p class="project-subtitle">
+                Finding the money hidden in the data.
+              </p>
+
+              <div class="project-link">
+                View project <span>→</span>
+              </div>
+            </div>
+
+            <div class="project-content">
+
+              <p>
+                Hospitals generate huge amounts of procurement and inventory
+                data. The problem is that the information often sits across
+                spreadsheets, purchase records, invoices and inventory exports,
+                while potential cost issues remain difficult to spot.
+              </p>
+
+              <p>
+                I built CostIQ to turn that messy operational data into a
+                structured diagnostic. The product normalises different data
+                formats, analyses procurement and inventory information, and
+                surfaces issues such as price variance, contract mismatches,
+                overstocking and expiry risk.
+              </p>
+
+              <p>
+                The goal wasn't to stop at analysis. I wanted the output to
+                make it easier for someone to see what needed attention and
+                where to investigate next.
+              </p>
+
+              <div class="project-tags">
+                PROCUREMENT · INVENTORY · DATA ANALYSIS ·
+                PRODUCT DESIGN · RULES ENGINE · AUTOMATED REPORTING
+              </div>
+
+            </div>
+
+          </a>
+
+
+          <!-- RESUMI -->
+
+          <a
+            href="https://buildwithatif.github.io/resumi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project project-clickable reveal"
+          >
+
+            <div class="project-number">
+              02
+            </div>
+
+            <div>
+
+              <h3 class="project-title">
+                Resumi
+              </h3>
+
+              <p class="project-subtitle">
+                Start with the person, not the search box.
+              </p>
+
+              <div class="project-link">
+                View project <span>→</span>
+              </div>
+
+            </div>
+
+            <div class="project-content">
+
+              <p>
+                Job platforms can show thousands of openings and still leave
+                someone with the hardest question: which of these jobs actually
+                make sense for me?
+              </p>
+
+              <p>
+                That question became Resumi. I built the first version around
+                a resume-first approach, where a user's background becomes the
+                starting point for identifying relevant roles and opportunities.
+              </p>
+
+              <p>
+                Building it changed the product itself. The first version could
+                match people with jobs, but the available job supply was too
+                limited. That pushed me to think beyond matching and towards a
+                broader problem: how do you help someone understand what roles
+                fit them and where they should actually look?
+              </p>
+
+              <p>
+                Resumi is still evolving, but that process has been the most
+                interesting part: building the product, finding where it breaks,
+                and changing direction based on what the problem actually requires.
+              </p>
+
+              <div class="project-tags">
+                PRODUCT STRATEGY · JOB DISCOVERY · ROLE INTELLIGENCE ·
+                AI-ASSISTED DEVELOPMENT
+              </div>
+
+            </div>
+
+          </a>
+
+
+          <!-- PORTFOLIO OPTIMISATION -->
+
+          <article class="project reveal">
+
+            <div class="project-number">
+              03
+            </div>
+
+            <div>
+
+              <h3 class="project-title">
+                Portfolio<br />
+                Optimisation
+              </h3>
+
+              <p class="project-subtitle">
+                A good company is not automatically a good portfolio.
+              </p>
+
+            </div>
+
+            <div class="project-content">
+
+              <p>
+                This project started with a simple question: what changes when
+                you stop evaluating investments one by one and start thinking
+                about how they behave together?
+              </p>
+
+              <p>
+                I screened FMCG companies using measures including ROE,
+                P/E ratio and EBITDA, then constructed and optimised a
+                portfolio using Markowitz portfolio theory, APT and
+                Monte Carlo simulation.
+              </p>
+
+              <p>
+                The project changed how I looked at investment decisions.
+                A company can look strong on its own and still change the
+                overall risk and behaviour of a portfolio in unexpected ways.
+              </p>
+
+              <div class="project-tags">
+                EXCEL · PYTHON · FUNDAMENTAL ANALYSIS ·
+                MARKOWITZ · APT · MONTE CARLO SIMULATION
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- NOTE EXCHANGE -->
+
+          <article class="project reveal">
+
+            <div class="project-number">
+              04
+            </div>
+
+            <div>
+
+              <h3 class="project-title">
+                NoteExchange
+              </h3>
+
+              <p class="project-subtitle">
+                Knowledge is everywhere. Finding the right piece is the hard part.
+              </p>
+
+            </div>
+
+            <div class="project-content">
+
+              <p>
+                NoteExchange explored the idea of creating a central place where
+                students and professionals could discover and access useful
+                academic and professional resources.
+              </p>
+
+              <p>
+                I worked on the product and growth side of the problem, looking
+                at competitors and search behaviour using SEMrush, Ubersuggest
+                and Google Keyword Planner. I then connected that research to
+                positioning, discovery and potential user acquisition through
+                landing pages, Meta advertising and Mailchimp.
+              </p>
+
+              <p>
+                The project taught me that building a useful product and getting
+                people to discover it are two completely different problems.
+              </p>
+
+              <div class="project-tags">
+                PRODUCT STRATEGY · MARKET RESEARCH · SEO ·
+                COMPETITOR ANALYSIS · SEMRUSH · UBERSUGGEST ·
+                GOOGLE KEYWORD PLANNER · MAILCHIMP
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- FOOD BUSINESS -->
+
+          <article class="project reveal">
+
+            <div class="project-number">
+              05
+            </div>
+
+            <div>
+
+              <h3 class="project-title">
+                Food Business<br />
+                Market & Growth
+              </h3>
+
+              <p class="project-subtitle">
+                The business isn't always seen the way the owner sees it.
+              </p>
+
+            </div>
+
+            <div class="project-content">
+
+              <p>
+                I analysed a food business in Patna through the platforms where
+                customers were actually discovering and evaluating it.
+              </p>
+
+              <p>
+                The work involved looking at its presence on Zomato and Swiggy,
+                along with menu structure, pricing, customer preferences and
+                reviews. I used that outside-in view to understand how the
+                business was positioned in a crowded local market and where its
+                digital presence could be improved.
+              </p>
+
+              <p>
+                The project was a useful reminder that a business can look very
+                different from inside the organisation than it does to someone
+                deciding where to place an order.
+              </p>
+
+              <div class="project-tags">
+                MARKET RESEARCH · CUSTOMER INSIGHT · REVIEWS ANALYSIS ·
+                PRICING · DIGITAL PRESENCE · COMPETITIVE ANALYSIS
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- EXPERIENCE -->
+
+      <section id="experience">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            02 / Experience
+          </div>
+
+          <h2 class="section-heading">
+            Work taught me<br />
+            how things actually move.
+          </h2>
+
+        </div>
+
+
+        <div class="experience-list">
+
+
+          <article class="experience reveal">
+
+            <div>
+
+              <h3 class="experience-company">
+                Wipro
+              </h3>
+
+              <div class="experience-period">
+                2021 – 2023
+              </div>
+
+            </div>
+
+
+            <div>
+
+              <h4 class="experience-role">
+                Where I learned how large teams actually ship work.
+              </h4>
+
+              <p class="experience-description">
+                Worked on Wipro's Ericsson account across Agile delivery cycles,
+                supporting quality analysis, KPI validation, testing and issue
+                resolution. Reported and tracked 25+ issues through Jira,
+                contributed to 12+ sprint releases, and worked with developers,
+                project teams and stakeholders to keep delivery moving. I also
+                mentored 5+ new team members and was recognised with the Star
+                of the Sprint and Inspiring Performance awards.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="experience reveal">
+
+            <div>
+
+              <h3 class="experience-company">
+                Marquey
+              </h3>
+
+              <div class="experience-period">
+                Management Trainee Internship
+              </div>
+
+            </div>
+
+
+            <div>
+
+              <h4 class="experience-role">
+                Turning messy internal work into something easier to run.
+              </h4>
+
+              <p class="experience-description">
+                Worked across research and operations, benchmarking 10+
+                competitors and building internal trackers for onboarding,
+                task management and client feedback. I also drafted SOPs and
+                reorganised 100+ internal documents, helping make recurring
+                work more structured and reducing retrieval time.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- EDUCATION -->
+
+      <section id="education">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            03 / Education
+          </div>
+
+          <h2 class="section-heading">
+            Two different<br />
+            ways of looking<br />
+            at problems.
+          </h2>
+
+        </div>
+
+
+        <div class="education-list">
+
+
+          <article class="education reveal">
+
+            <div>
+
+              <h3 class="education-degree">
+                MBA
+              </h3>
+
+              <p class="education-school">
+                Digital Business Management<br />
+                Indian Institute of Management Bodh Gaya
+              </p>
+
+            </div>
+
+            <div class="education-year">
+              2024 – 2026
+            </div>
+
+          </article>
+
+
+          <article class="education reveal">
+
+            <div>
+
+              <h3 class="education-degree">
+                B.Tech
+              </h3>
+
+              <p class="education-school">
+                Information Technology<br />
+                Haldia Institute of Technology, Haldia
+              </p>
+
+            </div>
+
+            <div class="education-year">
+              2017 – 2021
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- CURRENTLY EXPLORING -->
+
+      <section id="exploring">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            04 / Currently Exploring
+          </div>
+
+          <h2 class="section-heading">
+            Things I keep<br />
+            finding my way back to.
+          </h2>
+
+        </div>
+
+
+        <div class="exploring-content reveal">
+
+          <div class="exploring-list">
+
+            <div class="exploring-item">
+              AI-assisted product building
+            </div>
+
+            <div class="exploring-item">
+              AI development workflows
+            </div>
+
+            <div class="exploring-item">
+              Practical applications of AI
+            </div>
+
+            <div class="exploring-item">
+              Business & market research
+            </div>
+
+            <div class="exploring-item">
+              Product experimentation
+            </div>
+
+            <div class="exploring-item">
+              Digital growth & discovery
+            </div>
+
+          </div>
+
+
+          <p class="tools-line">
+
+            <strong>Working with:</strong>
+            Excel, Python, Jira, business research, competitor analysis,
+            SEO and keyword research, and AI-assisted development tools.
+
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- WHAT I'M LOOKING FOR -->
+
+      <section id="looking-for">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            05 / What I'm Looking For
+          </div>
+
+          <h2 class="section-heading">
+            A place where the<br />
+            problem is still<br />
+            being figured out.
+          </h2>
+
+        </div>
+
+
+        <div class="looking-for-content reveal">
+
+          <p class="looking-for-intro">
+
+            I'm interested in work that sits close to the actual problem,
+            whether that means understanding a market, working through an
+            operational mess, building something new, researching a decision
+            or helping a small team move faster.
+
+          </p>
+
+
+          <div class="looking-for-list">
+
+            <div class="looking-for-role">
+              Founder's Office
+            </div>
+
+            <div class="looking-for-role">
+              Strategy & Operations
+            </div>
+
+            <div class="looking-for-role">
+              Product & Product Operations
+            </div>
+
+            <div class="looking-for-role">
+              Business & Market Research
+            </div>
+
+            <div class="looking-for-role">
+              Analytics & Problem Solving
+            </div>
+
+          </div>
+
+
+          <p class="looking-for-note">
+
+            I'm particularly drawn to work where the path isn't fully defined
+            yet and someone needs to bring structure, research or momentum
+            to the problem.
+
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- ABOUT -->
+
+      <section id="about">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            06 / About
+          </div>
+
+          <h2 class="section-heading">
+            I didn't plan<br />
+            a straight line.
+          </h2>
+
+        </div>
+
+
+        <div class="about-content reveal">
+
+          <p>
+            I studied engineering, worked in technology and then went back to
+            business school. Along the way, I found myself becoming interested
+            in the parts between disciplines, where technology, business,
+            research and execution start overlapping.
+          </p>
+
+          <p>
+            That's why the work on this site looks different from one project
+            to the next. One day I'm working through procurement data. Another
+            day I'm thinking about job discovery. Another time I'm looking at a
+            small business through customer reviews and food-delivery platforms.
+          </p>
+
+          <p>
+            The common thread is simple: I like being dropped into something
+            I don't fully understand yet. Then I start asking questions.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTACT -->
+
+      <section id="contact" class="contact">
+
+        <div class="section-number reveal">
+          07 / Contact
+        </div>
+
+        <h2 class="contact-heading reveal">
+          Let's talk.
+        </h2>
+
+
+        <div class="contact-content reveal">
+
+          <p class="contact-intro">
+
+            I'm open to opportunities where I can learn fast, take ownership
+            and work on problems across product, strategy, operations,
+            research and analytical work.
+
+          </p>
+
+
+          <div class="contact-links">
+
+            <a href="mailto:atifakhtar5@gmail.com">
+              Email
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/atif786/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+
+            <a
+              href="https://x.com/atifbuilds_"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              X / Twitter
+            </a>
+
+            <a
+              href="https://github.com/buildwithatif"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- FOOTER -->
+
+      <footer>
+
+        <div>
+          © 2026 Atif
+        </div>
+
+        <div>
+          Built one problem at a time.
+        </div>
+
+      </footer>
 
     </main>
 
-
-    <!-- ================================
-         SELECTED WORK
-    ================================= -->
-
-    <section id="work">
-
-      <div class="section-label">
-        01 / Selected Work
-      </div>
-
-      <h2 class="section-title">
-        Things I've worked on.
-      </h2>
-
-
-      <div class="work-list">
-
-
-        <!-- COSTIQ -->
-
-        <a
-          href="https://buildwithatif.github.io/costiq"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="work-item"
-        >
-
-          <div class="work-number">
-            01
-          </div>
-
-          <div class="work-main">
-
-            <h3>
-              Costiq
-            </h3>
-
-            <p>
-              A practical project built around
-              research, experimentation and turning
-              an idea into something tangible.
-            </p>
-
-          </div>
-
-          <div class="work-meta">
-            Open project ↗
-          </div>
-
-        </a>
-
-
-        <!-- RESUMI -->
-
-        <a
-          href="https://buildwithatif.github.io/resumi"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="work-item"
-        >
-
-          <div class="work-number">
-            02
-          </div>
-
-          <div class="work-main">
-
-            <h3>
-              Resumi
-            </h3>
-
-            <p>
-              A project exploring the resume and job
-              application problem through product
-              experimentation and hands-on building.
-            </p>
-
-          </div>
-
-          <div class="work-meta">
-            Open project ↗
-          </div>
-
-        </a>
-
-
-        <!-- PORTFOLIO OPTIMISATION -->
-
-        <div class="work-item">
-
-          <div class="work-number">
-            03
-          </div>
-
-          <div class="work-main">
-
-            <h3>
-              Portfolio Optimisation
-            </h3>
-
-            <p>
-              An end-to-end analytical project exploring
-              India's consumption sector, from company
-              screening and portfolio construction to
-              return analysis and risk simulation.
-            </p>
-
-          </div>
-
-          <div class="work-meta">
-            Research / Analysis
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         WORK EXPERIENCE
-    ================================= -->
-
-    <section id="experience">
-
-      <div class="section-label">
-        02 / Work Experience
-      </div>
-
-      <h2 class="section-title">
-        Where I've worked.
-      </h2>
-
-
-      <div class="timeline">
-
-
-        <!-- MARQUEY -->
-
-        <div class="timeline-item">
-
-          <div class="timeline-meta">
-            Apr 2025 — Jul 2025
-          </div>
-
-          <div class="timeline-content">
-
-            <h3>
-              Marquey
-            </h3>
-
-            <div class="timeline-role">
-              Management Trainee Intern
-            </div>
-
-            <p>
-              Worked on business-focused projects and
-              practical problem-solving during my
-              management internship.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- WIPRO -->
-
-        <div class="timeline-item">
-
-          <div class="timeline-meta">
-            Jul 2021 — Jun 2023
-          </div>
-
-          <div class="timeline-content">
-
-            <h3>
-              Wipro Limited
-            </h3>
-
-            <div class="timeline-role">
-              Project Engineer · Quality Analyst
-            </div>
-
-            <p>
-              Worked on the Ericsson project in a
-              technology-driven environment involving
-              quality assurance, KPI validation,
-              issue analysis, root-cause investigation
-              and collaboration across structured
-              delivery processes.
-            </p>
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         EDUCATION
-    ================================= -->
-
-    <section id="education">
-
-      <div class="section-label">
-        03 / Education
-      </div>
-
-      <h2 class="section-title">
-        Where I studied.
-      </h2>
-
-
-      <div class="timeline">
-
-
-        <!-- MBA -->
-
-        <div class="timeline-item">
-
-          <div class="timeline-meta">
-            2024 — 2026
-          </div>
-
-          <div class="timeline-content">
-
-            <h3>
-              MBA
-            </h3>
-
-            <div class="education-degree">
-              Indian Institute of Management Bodh Gaya
-            </div>
-
-            <p>
-              Management education with exposure to
-              business strategy, research, analysis
-              and decision-making.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <!-- ENGINEERING -->
-
-        <div class="timeline-item">
-
-          <div class="timeline-meta">
-            2017 — 2021
-          </div>
-
-          <div class="timeline-content">
-
-            <h3>
-              Bachelor of Technology
-            </h3>
-
-            <div class="education-degree">
-              Information Technology · Haldia Institute of Technology, Haldia
-            </div>
-
-            <p>
-              A technical foundation that continues
-              to shape how I approach technology,
-              systems and unfamiliar problems.
-            </p>
-
-          </div>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         CURRENTLY EXPLORING
-    ================================= -->
-
-    <section id="exploring">
-
-      <div class="section-label">
-        04 / Currently Exploring
-      </div>
-
-
-      <div class="exploring-content">
-
-        <div class="exploring-intro">
-
-          Things I'm currently
-          spending time understanding.
-
-        </div>
-
-
-        <div class="exploring-list">
-
-          <div class="exploring-item">
-            AI-assisted product building
-          </div>
-
-          <div class="exploring-item">
-            AI development workflows
-          </div>
-
-          <div class="exploring-item">
-            Practical AI applications
-          </div>
-
-          <div class="exploring-item">
-            Business & market research
-          </div>
-
-          <div class="exploring-item">
-            Product experimentation
-          </div>
-
-          <div class="exploring-item">
-            Digital growth & discovery
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         ABOUT
-    ================================= -->
-
-    <section id="about">
-
-      <div class="section-label">
-        05 / About
-      </div>
-
-
-      <div class="about-grid">
-
-
-        <div class="about-statement">
-
-          Curiosity has taken me
-          across different problems,
-          industries and domains.
-
-        </div>
-
-
-        <div class="about-text">
-
-          <p>
-
-            My path hasn't followed a single track.
-            I've moved through technology, management
-            education, professional work and independent
-            projects.
-
-          </p>
-
-
-          <p>
-
-            The common thread has been curiosity.
-            I enjoy going deeper into things that catch
-            my attention, whether that means understanding
-            a business, breaking down a problem,
-            experimenting with technology or building
-            something from scratch.
-
-          </p>
-
-
-          <p>
-
-            I don't see myself through one fixed job
-            title. I'm interested in work where curiosity,
-            structured thinking and the willingness to
-            figure things out are useful.
-
-          </p>
-
-        </div>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         CONTACT
-    ================================= -->
-
-    <section
-      id="contact"
-      class="contact"
-    >
-
-      <div class="section-label">
-        06 / Contact
-      </div>
-
-      <h2 class="contact-title">
-        Let's talk.
-      </h2>
-
-
-      <div class="contact-links">
-
-
-        <a
-          href="mailto:atifakhtar5@gmail.com"
-          class="contact-link"
-        >
-          Email
-        </a>
-
-
-        <a
-          href="https://www.linkedin.com/in/atif786/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-link"
-        >
-          LinkedIn
-        </a>
-
-
-        <a
-          href="https://x.com/atifbuilds_"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-link"
-        >
-          X
-        </a>
-
-
-        <a
-          href="https://github.com/buildwithatif"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact-link"
-        >
-          GitHub
-        </a>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ================================
-         FOOTER
-    ================================= -->
-
-    <footer>
-
-      <div>
-        © 2026 Atif
-      </div>
-
-      <div>
-        Selected work & experience
-      </div>
-
-    </footer>
-
-
   </div>
+
+
+  <!-- SIMPLE SCROLL REVEAL -->
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      {
+        threshold: 0.12
+      }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
 
 </body>
 </html>
