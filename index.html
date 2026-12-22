@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Atif</title>
+  <title>Atif | Strategy &amp; Operations, Program Management &amp; Analytics</title>
 
   <meta
     name="description"
-    content="Portfolio of Atif. Exploring problems across technology, business, research and product building."
+    content="Atif is a Program Manager at Ola Electric with experience across strategy and operations, technology delivery, business analytics and product building."
   />
 
-    <meta property="og:title" content="Atif" />
+    <meta property="og:title" content="Atif | Strategy &amp; Operations" />
 
   <meta
     property="og:description"
-    content="Portfolio of Atif. Exploring problems across technology, business, research and product building."
+    content="Atif is a Program Manager at Ola Electric with experience across strategy and operations, technology delivery, business analytics and product building."
   />
 
   <meta
@@ -29,14 +29,19 @@
   />
 
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://atif-portfolio-omega.vercel.app/" />
+  <meta property="og:site_name" content="Atif Portfolio" />
+  <meta name="author" content="Atif" />
 
   <meta name="twitter:card" content="summary_large_image" />
 
-  <meta name="twitter:title" content="Atif" />
+  <meta name="twitter:title" content="Atif | Strategy &amp; Operations" />
 
   <meta
     name="twitter:description"
-    content="Portfolio of Atif. Exploring problems across technology, business, research and product building."
+    content="Atif is a Program Manager at Ola Electric with experience across strategy and operations, technology delivery, business analytics and product building."
   />
 
   <meta
@@ -51,6 +56,19 @@
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Atif",
+      "url": "https://atif-portfolio-omega.vercel.app/",
+      "jobTitle": "Program Manager, Strategy & Operations",
+      "worksFor": { "@type": "Organization", "name": "Ola Electric" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Management Bodh Gaya" },
+      "sameAs": ["https://www.linkedin.com/in/atif786/", "https://github.com/buildwithatif"]
+    }
+  </script>
 
   <style>
     :root {
@@ -93,6 +111,21 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
+    section[id] { scroll-margin-top: 5rem; }
+    .hero-actions { margin-top: 2rem; }
+    .hero-actions a {
+      padding: 0.85rem 1.1rem; border: 1px solid var(--line-light);
+      font-family: "DM Mono", monospace; font-size: 0.7rem; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--muted); transition: all 0.25s ease;
+    }
+    .hero-actions a:hover { color: var(--bg); background: var(--text); border-color: var(--text); }
+    .project-status {
+      display: inline-block; margin-top: 0.8rem; color: var(--dim);
+      font-family: "DM Mono", monospace; font-size: 0.62rem; letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .page {
@@ -630,6 +663,15 @@
       transform: translateY(0);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+
     /* =========================
        MOBILE
     ========================= */
@@ -692,8 +734,12 @@
       }
 
       .nav-links {
-        display: none;
+        display: flex; gap: 0.85rem; max-width: calc(100vw - 6rem);
+        overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
       }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { font-size: 0.7rem; flex: 0 0 auto; }
 
       .hero {
         min-height: auto;
@@ -770,8 +816,8 @@
       <a href="#top" class="logo">Atif</a>
 
       <div class="nav-links">
-        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
         <a href="#education">Education</a>
         <a href="#looking-for">Looking For</a>
         <a href="#about">About</a>
@@ -788,28 +834,29 @@
 
         <div class="hero-content">
 
-          <h1 class="hero-greeting">Hi</h1>
+          <h1 class="hero-greeting">Atif</h1>
 
           <p class="hero-statement">
-            Engineering. Technology. Business.
-            Different worlds, same instinct:
-            understand the problem, find the signal,
-            and make something useful.
+            Strategy &amp; operations, grounded in
+            data, clear priorities and execution.
           </p>
 
           <p class="hero-text">
-            I've worked across software delivery, research and operations,
-            and spent my own time building products around problems
-            I kept running into.
+            I'm a Program Manager at Ola Electric, working across
+            sales and delivery operations, dealer performance and
+            cross-functional execution. I also build products and
+            analytical tools to solve problems I encounter.
           </p>
 
           <p class="hero-last-line">
-            I work best when the answer isn't obvious yet.
+            MBA, IIM Bodh Gaya | B.E., Information Technology
           </p>
 
-          <div class="hero-footer">
-            ↓ Scroll to explore
+          <div class="contact-links hero-actions">
+            <a href="#work">Explore selected work</a>
+            <a href="mailto:atifakhtar5@gmail.com">Get in touch</a>
           </div>
+          <div class="hero-footer">↓ Scroll to explore</div>
 
         </div>
 
@@ -817,9 +864,131 @@
         <div class="hero-image-wrap">
           <img
             src="atif.jpg"
-            alt="Atif"
+            alt="Portrait of Atif"
             class="hero-image"
+            width="640"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
           />
+        </div>
+
+      </section>
+
+
+      <!-- EXPERIENCE -->
+
+      <section id="experience">
+
+        <div class="section-top reveal">
+
+          <div class="section-number">
+            01 / Experience
+          </div>
+
+          <h2 class="section-heading">
+            Work taught me<br />
+            how things actually move.
+          </h2>
+
+        </div>
+
+
+        <div class="experience-list">
+          <article class="experience reveal">
+            <div>
+              <h3 class="experience-company">Ola Electric</h3>
+              <div class="experience-period">Sep 2026 – Present</div>
+            </div>
+            <div>
+              <h4 class="experience-role">Program Manager, Strategy &amp; Operations</h4>
+              <p class="experience-description">
+                Work across sales and delivery operations, bringing regional
+                performance, commitments and execution updates into a consistent
+                operating rhythm. Consolidate sales and delivery data, maintain
+                tracking dashboards, and coordinate follow-ups with Area Managers
+                and cross-functional teams.
+              </p>
+              <p class="experience-description">
+                Support purchase-order processing, vehicle allocation and dispatch
+                coordination with operations and factory teams. Contribute to the
+                Dealer Success workstream by reviewing dealer-level performance
+                and operational data, identifying bottlenecks and structuring
+                improvement actions. Also coordinate resolution of dealer
+                invoice and GST mismatches with relevant teams.
+              </p>
+            </div>
+          </article>
+
+
+
+          <article class="experience reveal">
+
+            <div>
+
+              <h3 class="experience-company">
+                Wipro
+              </h3>
+
+              <div class="experience-period">
+                Jul 2021 – Jun 2023
+              </div>
+
+            </div>
+
+
+            <div>
+
+              <h4 class="experience-role">
+                Quality Analyst | Agile Delivery
+              </h4>
+
+              <p class="experience-description">
+                Worked on Agile projects for the Ericsson account, supporting
+                quality analysis, test execution, KPI validation and issue
+                resolution across delivery cycles. Collaborated with developers
+                and project stakeholders, using Jira and Gerrit for issue and
+                change tracking, SQL through DBVisualizer for data validation,
+                and TIBCO Spotfire for analysis and reporting.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="experience reveal">
+
+            <div>
+
+              <h3 class="experience-company">
+                Marquey
+              </h3>
+
+              <div class="experience-period">
+                Apr 2025 – Jul 2025
+              </div>
+
+            </div>
+
+
+            <div>
+
+              <h4 class="experience-role">
+                Management Trainee Intern
+              </h4>
+
+              <p class="experience-description">
+                Supported research and operations through competitor
+                benchmarking, internal tracking tools, SOP documentation and
+                process organisation. Helped structure recurring workflows and
+                make information easier for teams to find and use.
+              </p>
+
+            </div>
+
+          </article>
+
         </div>
 
       </section>
@@ -832,7 +1001,7 @@
         <div class="section-top reveal">
 
           <div class="section-number">
-            01 / Selected Work
+            02 / Selected Work
           </div>
 
           <h2 class="section-heading">
@@ -849,7 +1018,7 @@
           <!-- COSTIQ -->
 
           <a
-            href="https://buildwithatif.github.io/costiq"
+            href="https://github.com/buildwithatif/costiq"
             target="_blank"
             rel="noopener noreferrer"
             class="project project-clickable reveal"
@@ -869,7 +1038,7 @@
               </p>
 
               <div class="project-link">
-                View project <span>→</span>
+                View source <span>→</span>
               </div>
             </div>
 
@@ -909,7 +1078,7 @@
           <!-- RESUMI -->
 
           <a
-            href="https://buildwithatif.github.io/resumi"
+            href="https://github.com/buildwithatif/Resumi"
             target="_blank"
             rel="noopener noreferrer"
             class="project project-clickable reveal"
@@ -930,7 +1099,7 @@
               </p>
 
               <div class="project-link">
-                View project <span>→</span>
+                View source <span>→</span>
               </div>
 
             </div>
@@ -973,12 +1142,28 @@
           </a>
 
 
+          <!-- LINKDROP -->
+          <a href="https://github.com/buildwithatif/LinkDrop" target="_blank" rel="noopener noreferrer" class="project project-clickable reveal">
+            <div class="project-number">03</div>
+            <div>
+              <h3 class="project-title">LinkDrop</h3>
+              <p class="project-subtitle">A privacy-first Android downloader built around reliable background execution.</p>
+              <div class="project-link">View source <span>→</span></div>
+            </div>
+            <div class="project-content">
+              <p>LinkDrop is an Android application I built to make media downloads straightforward without accounts, ads or unnecessary friction.</p>
+              <p>The app uses Kotlin and Jetpack Compose, with a layered extraction approach, persistent download history and a foreground service for background downloads. It supports pause, resume, retry and cancellation, with files saved into organised media folders.</p>
+              <p>This project pushed me beyond prototypes into application architecture, Android platform behaviour, failure handling and release automation.</p>
+              <div class="project-tags">ANDROID · KOTLIN · JETPACK COMPOSE · COROUTINES · ROOM · MVVM · CLEAN ARCHITECTURE · CI/CD</div>
+            </div>
+          </a>
+
           <!-- PORTFOLIO OPTIMISATION -->
 
           <article class="project reveal">
 
             <div class="project-number">
-              03
+              04
             </div>
 
             <div>
@@ -1030,7 +1215,7 @@
           <article class="project reveal">
 
             <div class="project-number">
-              04
+              05
             </div>
 
             <div>
@@ -1082,7 +1267,7 @@
           <article class="project reveal">
 
             <div class="project-number">
-              05
+              06
             </div>
 
             <div>
@@ -1128,100 +1313,22 @@
 
           </article>
 
-        </div>
-
-      </section>
-
-
-      <!-- EXPERIENCE -->
-
-      <section id="experience">
-
-        <div class="section-top reveal">
-
-          <div class="section-number">
-            02 / Experience
-          </div>
-
-          <h2 class="section-heading">
-            Work taught me<br />
-            how things actually move.
-          </h2>
-
-        </div>
-
-
-        <div class="experience-list">
-
-
-          <article class="experience reveal">
-
+          <!-- AI TRADING AGENT -->
+          <a href="https://github.com/buildwithatif/ai-trading-agent" target="_blank" rel="noopener noreferrer" class="project project-clickable reveal">
+            <div class="project-number">07</div>
             <div>
-
-              <h3 class="experience-company">
-                Wipro
-              </h3>
-
-              <div class="experience-period">
-                2021 – 2023
-              </div>
-
+              <h3 class="project-title">AI Trading<br />Agent</h3>
+              <p class="project-subtitle">An experimental build exploring market indicators and AI-assisted decisions.</p>
+              <div class="project-link">View source <span>→</span></div>
+              <span class="project-status">Experimental build</span>
             </div>
-
-
-            <div>
-
-              <h4 class="experience-role">
-                Where I learned how large teams actually ship work.
-              </h4>
-
-              <p class="experience-description">
-                Worked on Wipro's Ericsson account across Agile delivery cycles,
-                supporting quality analysis, KPI validation, testing and issue
-                resolution. Reported and tracked 25+ issues through Jira,
-                contributed to 12+ sprint releases, and worked with developers,
-                project teams and stakeholders to keep delivery moving. I also
-                mentored 5+ new team members and was recognised with the Star
-                of the Sprint and Inspiring Performance awards.
-              </p>
-
+            <div class="project-content">
+              <p>A personal FinTech experiment exploring how market data, technical indicators and AI-generated decisions can work together in a trading workflow.</p>
+              <p>The code combines EMA and MACD indicator calculations with market data from the Lighter exchange and TypeScript-based order execution integrations.</p>
+              <p>This is an experimental codebase, not a validated or production-ready trading system. It is included to show exploration of financial technology and automation, not to claim trading performance.</p>
+              <div class="project-tags">FINTECH · TYPESCRIPT · MARKET DATA · EMA · MACD · API INTEGRATION · EXPERIMENTAL WORKFLOW</div>
             </div>
-
-          </article>
-
-
-          <article class="experience reveal">
-
-            <div>
-
-              <h3 class="experience-company">
-                Marquey
-              </h3>
-
-              <div class="experience-period">
-                Management Trainee Internship
-              </div>
-
-            </div>
-
-
-            <div>
-
-              <h4 class="experience-role">
-                Turning messy internal work into something easier to run.
-              </h4>
-
-              <p class="experience-description">
-                Worked across research and operations, benchmarking 10+
-                competitors and building internal trackers for onboarding,
-                task management and client feedback. I also drafted SOPs and
-                reorganised 100+ internal documents, helping make recurring
-                work more structured and reducing retrieval time.
-              </p>
-
-            </div>
-
-          </article>
+          </a>
 
         </div>
 
@@ -1259,7 +1366,6 @@
               </h3>
 
               <p class="education-school">
-                Digital Business Management<br />
                 Indian Institute of Management Bodh Gaya
               </p>
 
@@ -1277,12 +1383,12 @@
             <div>
 
               <h3 class="education-degree">
-                B.Tech
+                B.E.
               </h3>
 
               <p class="education-school">
                 Information Technology<br />
-                Haldia Institute of Technology, Haldia
+                Haldia Institute of Technology
               </p>
 
             </div>
@@ -1383,10 +1489,10 @@
 
           <p class="looking-for-intro">
 
-            I'm interested in work that sits close to the actual problem,
-            whether that means understanding a market, working through an
-            operational mess, building something new, researching a decision
-            or helping a small team move faster.
+            I'm interested in roles where business context, analytical
+            thinking and execution come together: improving operations,
+            understanding performance, shaping products or helping teams
+            make better decisions.
 
           </p>
 
@@ -1394,23 +1500,23 @@
           <div class="looking-for-list">
 
             <div class="looking-for-role">
-              Founder's Office
+              Strategy &amp; Operations
             </div>
 
             <div class="looking-for-role">
-              Strategy & Operations
+              Program Management
             </div>
 
             <div class="looking-for-role">
-              Product & Product Operations
+              Product &amp; Product Operations
             </div>
 
             <div class="looking-for-role">
-              Business & Market Research
+              Business &amp; Market Research
             </div>
 
             <div class="looking-for-role">
-              Analytics & Problem Solving
+              Business Analytics &amp; Decision Support
             </div>
 
           </div>
@@ -1418,9 +1524,8 @@
 
           <p class="looking-for-note">
 
-            I'm particularly drawn to work where the path isn't fully defined
-            yet and someone needs to bring structure, research or momentum
-            to the problem.
+            I enjoy turning ambiguous problems into clear workstreams,
+            useful analysis and practical next steps.
 
           </p>
 
@@ -1450,22 +1555,23 @@
         <div class="about-content reveal">
 
           <p>
-            I studied engineering, worked in technology and then went back to
-            business school. Along the way, I found myself becoming interested
-            in the parts between disciplines, where technology, business,
-            research and execution start overlapping.
+            I studied Information Technology, began my career in technology
+            delivery, and later completed an MBA from IIM Bodh Gaya. Today,
+            my work sits at the intersection of operations, analytics and
+            execution, with a continuing interest in how technology can
+            make everyday work better.
           </p>
 
           <p>
-            That's why the work on this site looks different from one project
-            to the next. One day I'm working through procurement data. Another
-            day I'm thinking about job discovery. Another time I'm looking at a
-            small business through customer reviews and food-delivery platforms.
+            Alongside my professional work, I build products and analytical
+            tools. The projects here range from procurement diagnostics and
+            resume-first job discovery to an Android application and
+            financial technology experiments.
           </p>
 
           <p>
-            The common thread is simple: I like being dropped into something
-            I don't fully understand yet. Then I start asking questions.
+            The common thread is curiosity, structured problem-solving and
+            a preference for turning ideas into something useful.
           </p>
 
         </div>
@@ -1490,9 +1596,8 @@
 
           <p class="contact-intro">
 
-            I'm open to opportunities where I can learn fast, take ownership
-            and work on problems across product, strategy, operations,
-            research and analytical work.
+            If you're working on a problem that needs structured thinking,
+            ownership and practical execution, I'd be glad to connect.
 
           </p>
 
@@ -1556,22 +1661,21 @@
   <!-- SIMPLE SCROLL REVEAL -->
 
   <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
+    const revealElements = document.querySelectorAll(".reveal");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
           }
         });
-      },
-      {
-        threshold: 0.12
-      }
-    );
-
-    document.querySelectorAll(".reveal").forEach((element) => {
-      observer.observe(element);
-    });
+      }, { threshold: 0.12 });
+      revealElements.forEach((element) => observer.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("visible"));
+    }
   </script>
 
 </body>
